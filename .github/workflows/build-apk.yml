@@ -1,0 +1,52 @@
+name: Build Plant Light APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plantlight-app/**"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plantlight-app
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk PlantLight.apk
+
+      - name: Keep a copy on the run page
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlantLight
+          path: plantlight-app/PlantLight.apk
+
+      - name: Publish as release "latest" (direct download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest PlantLight.apk \
+            --title "Plant Light (latest build)" \
+            --notes "Built from commit ${GITHUB_SHA::7}. Download PlantLight.apk on the phone and open it to install."
