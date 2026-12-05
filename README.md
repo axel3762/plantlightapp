@@ -8,7 +8,7 @@ No internet access, no permissions, no ads, no tracking.
 
 ## Download
 
-**[Download PlantLight.apk](https://github.com/YOUR_USERNAME/plantlightapp/releases/download/latest/PlantLight.apk)**
+**[Download PlantLight.apk](https://github.com/axel3762/plantlightapp/releases/download/latest/PlantLight.apk)**
 
 Open the file on your phone and allow installing from your browser when Android asks. Android may warn that the app comes from an unknown developer. That is expected: the app is signed with a test key, not published in a store.
 
@@ -43,6 +43,10 @@ The APK is built automatically by GitHub Actions on every push to `main` that ch
 To trigger a build by hand: **Actions → Build Plant Light APK → Run workflow**.
 
 To build locally with Android Studio, open the `plantlight-app` folder. Plain Java, no external libraries, Android Gradle Plugin 8.7, compileSdk 35, minSdk 26.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Free to use, change and share. Provided as is, with no warranty.
 
 ## Project layout
 
